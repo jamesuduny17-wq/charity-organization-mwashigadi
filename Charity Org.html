@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07150f">
+  <title>KindLight — Community Charity</title>
+  <style>
+    :root {
+      --bg: #07150f;
+      --panel: #10251b;
+      --green: #39e878;
+      --red: #f04452;
+      --white: #f4fff7;
+      --muted: #b2c9b9;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--white);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 7%;
+      border-bottom: 1px solid #ffffff1a;
+      background: #07150fee;
+      backdrop-filter: blur(12px);
+    }
+    .brand { font-size: 1.25rem; font-weight: 900; }
+    .brand span { color: var(--green); text-shadow: 0 0 16px #39e87899; }
+    nav { display: flex; gap: 22px; color: var(--muted); }
+    nav a:hover { color: var(--green); }
+
+    .button {
+      display: inline-block;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--green);
+      color: #07150f;
+      font-weight: 850;
+      box-shadow: 0 0 20px #39e87855;
+    }
+    .button:hover { filter: brightness(1.1); }
+
+    .hero {
+      min-height: 490px;
+      display: grid;
+      align-items: center;
+      padding: 65px 9%;
+      background:
+        linear-gradient(90deg, #07150f 10%, #07150fdd 48%, #07150f44),
+        url("https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+    }
+    .hero-content { max-width: 610px; }
+    .eyebrow {
+      color: var(--green);
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 12px 0;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      line-height: 1;
+    }
+    .hero p, .muted { color: var(--muted); line-height: 1.7; }
+    .hero p { max-width: 500px; }
+
+    section { padding: 65px 8%; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 12px; }
+    .intro { max-width: 720px; color: var(--muted); line-height: 1.7; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .card {
+      padding: 23px;
+      border: 1px solid #39e87835;
+      border-radius: 16px;
+      background: var(--panel);
+      box-shadow: 0 0 24px #39e8780d;
+    }
+    .card .icon { font-size: 1.8rem; }
+    .card h3 { margin-bottom: 8px; }
+    .card p { margin-bottom: 0; color: var(--muted); line-height: 1.6; }
+
+    .donate {
+      background:
+        radial-gradient(ellipse at 10% 20%, #39e87820, transparent 40%),
+        radial-gradient(ellipse at 90% 80%, #f0445218, transparent 40%),
+        #0a1c13;
+    }
+    .donate-box {
+      max-width: 760px;
+      margin: 28px auto 0;
+      padding: clamp(22px, 5vw, 42px);
+      border: 1px solid #39e87855;
+      border-radius: 20px;
+      background: #10251bee;
+      box-shadow: 0 0 35px #39e87820;
+      text-align: center;
+    }
+    .mpesa-label {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      background: var(--green);
+      color: #07150f;
+      font-weight: 900;
+    }
+    .phone {
+      margin: 10px 0 20px;
+      color: var(--green);
+      font-size: clamp(2rem, 7vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: .04em;
+      text-shadow: 0 0 20px #39e87866;
+    }
+    .copy-button {
+      padding: 10px 15px;
+      border: 1px solid var(--green);
+      border-radius: 9px;
+      background: transparent;
+      color: var(--white);
+    }
+    .copy-button:hover { background: #39e87818; }
+    .steps {
+      max-width: 520px;
+      margin: 24px auto;
+      color: var(--muted);
+      line-height: 1.8;
+      text-align: left;
+    }
+    .notice {
+      padding: 13px;
+      border-left: 3px solid var(--red);
+      background: #f0445212;
+      color: #ffd9dc;
+      font-size: .92rem;
+      line-height: 1.6;
+      text-align: left;
+    }
+    footer {
+      padding: 26px 8%;
+      border-top: 1px solid #ffffff1a;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      header { flex-wrap: wrap; padding: 14px 5%; }
+      nav { order: 3; width: 100%; justify-content: space-between; gap: 12px; }
+      .cards { grid-template-columns: 1fr; }
+      section { padding: 48px 6%; }
+      .hero { min-height: 430px; padding: 48px 7%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#"><span>✦</span> KindLight</a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#work">Our work</a>
+      <a href="#donate">Donate</a>
+    </nav>
+    <a class="button" href="#donate">Support our work</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">Together, brighter futures</div>
+        <h1>Small acts.<br>Lasting change.</h1>
+        <p>
+          KindLight is a community charity template. Add your organization’s
+          verified mission, programs, and updates to show supporters how they
+          can help.
+        </p>
+        <a class="button" href="#donate">Make a difference</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>Hope grows when we work together.</h2>
+      <p class="intro">
+        Tell visitors who your organization serves, what you do, and how you
+        measure your impact. Replace this sample text with accurate information
+        about your registered organization.
+      </p>
+    </section>
+
+    <section id="work">
+      <h2>How we help</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="icon">🌱</div>
+          <h3>Community support</h3>
+          <p>Describe the local support your team provides and who can access it.</p>
+        </article>
+        <article class="card">
+          <div class="icon">📚</div>
+          <h3>Learning opportunities</h3>
+          <p>Share details about education programs, schedules, and eligibility.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🤝</div>
+          <h3>Volunteer together</h3>
+          <p>Explain how people can volunteer and provide a contact method.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="donate" id="donate">
+      <div class="donate-box">
+        <div class="mpesa-label">M-PESA · POCHI LA BIASHARA</div>
+        <h2>Support the work</h2>
+        <p class="muted">
+          Send your contribution using the Pochi number below. Please confirm
+          the recipient name in M-PESA before completing a payment.
+        </p>
+
+        <div class="phone" id="pochi-number">0768294819</div>
+        <button class="copy-button" id="copy-number" type="button">
+          Copy Pochi number
+        </button>
+
+        <ol class="steps">
+          <li>Open the official M-PESA menu or app.</li>
+          <li>Choose Pochi la Biashara and enter the number above.</li>
+          <li>Verify the displayed recipient before confirming.</li>
+        </ol>
+
+        <p class="notice">
+          Verify this organization and its recipient details independently
+          before donating. This website is not affiliated with or endorsed by
+          Safaricom or M-PESA.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    KindLight Charity · Replace with your organization’s verified contact details
+  </footer>
+
+  <script>
+    document.getElementById("copy-number").addEventListener("click", async () => {
+      const number = document.getElementById("pochi-number").textContent.trim();
+      try {
+        await navigator.clipboard.writeText(number);
+        document.getElementById("copy-number").textContent = "Number copied";
+      } catch {
+        window.prompt("Copy the Pochi number:", number);
+      }
+    });
+  </script>
+</body>
+</html>
+```
